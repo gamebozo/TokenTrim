@@ -6,6 +6,9 @@ import { TASK_TYPE_LABELS } from "@/lib/models";
 import { getPublicReportById } from "@/lib/storage";
 
 function fmtUsd(value: number): string {
+  if (value > 0 && value < 10) {
+    return "$" + value.toFixed(2);
+  }
   return "$" + Math.round(value).toLocaleString("en-US");
 }
 

@@ -127,6 +127,9 @@ const PRESETS: Array<{ id: string; label: string; text: string; lines: WorkloadL
 ];
 
 function fmtUsd(value: number): string {
+  if (value > 0 && value < 10) {
+    return "$" + value.toFixed(2);
+  }
   return "$" + Math.round(value).toLocaleString("en-US");
 }
 

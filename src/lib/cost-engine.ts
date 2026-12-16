@@ -282,7 +282,15 @@ export function analyzeWorkloadLine(line: WorkloadLine): LineCostResult {
   } else if (routedEasyModel) {
     oneSentenceReason = `Keep ${recommendedModel.name} for the hard 50% of queries and route routine 50% to ${routedEasyModel.name} alongside caching and Meterline committed pricing.`;
   } else {
-    oneSentenceReason = `${currentModel.name} already fits your quality tier; savings come from ${cachingSavings > 0 ? "prompt caching, " : ""}${batchSavings > 0 ? "24h batch pricing, " : ""}and Meterline's 20% committed capacity discount.`;
+    const parts: string[] = [];
+    if (cachingSavings > 0) parts.push("prompt caching");
+    if (batchSavings > 0) parts.push("24h batch pricing");
+    parts.push("Meterline's 20% committed capacity discount");
+    const joined =
+      parts.length === 1
+        ? parts[0]
+        : `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+    oneSentenceReason = `${currentModel.name} already fits your quality tier; savings come from ${joined}.`;
   }
 
   return {
